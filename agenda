@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Agenda de Citas</title>
+
+<style>
+body{
+  font-family: Arial;
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+input, button{
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.cita{
+  background: #f0f0f0;
+  padding: 10px;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Agenda de Citas</h1>
+
+<input type="text" id="nombre" placeholder="Nombre del cliente">
+
+<input type="text" id="cita" placeholder="Motivo de cita">
+
+<input type="date" id="fecha">
+
+<input type="time" id="hora">
+
+<button onclick="guardarCita()">
+Guardar cita
+</button>
+
+<div id="lista"></div>
+
+<script>
+
+let citas = [];
+
+function guardarCita(){
+
+  let nombre =
+    document.getElementById("nombre").value;
+
+  let cita =
+    document.getElementById("cita").value;
+
+  let fecha =
+    document.getElementById("fecha").value;
+
+  let hora =
+    document.getElementById("hora").value;
+
+  if(nombre == "" || cita == ""){
+    alert("Completa los campos");
+    return;
+  }
+
+  citas.push(
+    nombre + " - " +
+    cita + " - " +
+    fecha + " - " +
+    hora
+  );
+
+  mostrarCitas();
+
+  alert("Cita guardada");
+
+}
+
+function mostrarCitas(){
+
+  let lista =
+    document.getElementById("lista");
+
+  lista.innerHTML = "";
+  for(let i = 0; i < citas.length; i++){
+    lista.innerHTML +=
+    "<div class='cita'>" +
+    citas[i] +
+    "</div>";
+  }
+}
+</script>
+</body>
+</html>
